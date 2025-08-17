@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF5722"
+    android:fillViewport="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Заголовок -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sound Radar"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_centerHorizontal="true"/>
+
+        <!-- Выбор местности с отображением выбранного -->
+        <LinearLayout
+            android:id="@+id/environmentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/titleText"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Выбранный тип:"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/selectedEnvironmentText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Автоопределение"
+                android:textColor="#FFEB3B"
+                android:textSize="18sp"
+                android:layout_marginTop="4dp"/>
+
+            <Spinner
+                android:id="@+id/environmentSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/spinner_background"
+                android:spinnerMode="dropdown"/>
+        </LinearLayout>
+
+        <!-- Компас -->
+        <com.example.radar_sound.ui.CompassView
+            android:id="@+id/compassView"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_below="@id/environmentLayout"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"/>
+
+        <!-- Кнопки управления -->
+        <LinearLayout
+            android:id="@+id/controlsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/compassView"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_start"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="#4CAF50"
+                android:text="Старт"
+                android:textColor="#FFFFFF"/>
+
+            <Button
+                android:id="@+id/btn_stop"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#F44336"
+                android:enabled="false"
+                android:text="Стоп"
+                android:textColor="#FFFFFF"/>
+        </LinearLayout>
+
+        <!-- Блок параметров -->
+        <LinearLayout
+            android:id="@+id/paramsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/controlsLayout"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:background="#80000000"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Параметры:"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/directionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Направление: --°"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/distanceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Дистанция: -- м"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/environmentText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Среда: --"
+                android:textColor="#FFFFFF"/>
+        </LinearLayout>
+
+        <!-- График расстояния -->
+        <com.example.radar_sound.ui.DistanceGraph
+            android:id="@+id/distanceGraph"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_below="@id/paramsLayout"
+            android:layout_marginTop="20dp"/>
+
+        <!-- Индикатор загрузки -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/distanceGraph"
+            android:layout_marginTop="20dp"
+            android:visibility="gone"/>
+    </RelativeLayout>
+</ScrollView>
